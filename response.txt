@@ -1,0 +1,19 @@
+```json
+{
+  "folder_name": "035243",
+  "bank": "Union Bancaire Privée, UBP SA",
+  "date": "2026-04-17",
+  "market_wrap": "NO",
+  "primary_asset_tag": "Equity",
+  "asset_tags": [
+    "Equity",
+    "Portfolio Strategy"
+  ],
+  "companies_mentioned": [],
+  "industry_subindustry": [],
+  "pdf_attachment": [
+    "151552409_Flyer.pdf"
+  ],
+  "source_file": "emailbody.txt"
+}
+```
