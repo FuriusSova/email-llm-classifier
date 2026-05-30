@@ -34,6 +34,10 @@ default = {
     "GEMINI_API_KEY": os.environ.get("GEMINI_API_KEY", ""),
     "LLM_MODEL": os.environ.get("LLM_MODEL", "gemini-2.5-flash"),
     "MODEL_BASE_URL": os.environ.get("MODEL_BASE_URL", "https://generativelanguage.googleapis.com/v1beta"),
+    "FLASK_APP": os.environ.get("FLASK_APP", "app.py"),
+    "FLASK_DEBUG": os.environ.get("FLASK_DEBUG", False),
+    "DEFAULT_MONGO_URI": os.environ.get("DEFAULT_MONGO_URI", "mongodb://admin:password@localhost:27017/?authSource=admin"),
+    "DEFAULT_MONGO_DB_NAME": os.environ.get("DEFAULT_MONGO_DB_NAME", "compj-mongodb"),
     "DEFAULT_SYSTEM_PROMPT": """
 You are an email analysis and classification assistant for investment-bank and market-research emails.
 

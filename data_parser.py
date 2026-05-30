@@ -253,14 +253,28 @@ def parse_folder(folder: Path, output_dir: Path) -> FolderResult:
 	return process_folder(folder, output_dir)
 
 
+def parse_all(input_dir: Path, output_dir: Path) -> list[FolderResult]:
+	if not input_dir.exists() or not input_dir.is_dir():
+		raise SystemExit(f"Input directory does not exist: {input_dir}")
+
+	output_dir.mkdir(parents=True, exist_ok=True)
+	results: list[FolderResult] = []
+	for folder in sorted(input_dir.iterdir()):
+		if folder.is_dir() and FOLDER_NAME_PATTERN.match(folder.name):
+			results.append(process_folder(folder, output_dir))
+
+	return results
+
+
 def build_parser() -> argparse.ArgumentParser:
 	parser = argparse.ArgumentParser(
-		description="Parse one numbered research folder into cleaned HTML and PDF text outputs."
+		description="Parse all numbered research folders in the data directory into cleaned outputs."
 	)
 	parser.add_argument(
-		"folder",
+		"--input-dir",
 		type=Path,
-		help="Path to a single numbered data folder to parse.",
+		default=DEFAULT_INPUT_DIR,
+		help="Directory containing the numbered data folders to parse.",
 	)
 	parser.add_argument(
 		"--output-dir",
@@ -275,8 +289,8 @@ def main() -> int:
 	parser = build_parser()
 	args = parser.parse_args()
 
-	result = parse_folder(args.folder, args.output_dir)
-	print(f"Processed folder {result.folder_id} into {args.output_dir / result.folder_id}")
+	results = parse_all(args.input_dir, args.output_dir)
+	print(f"Processed {len(results)} folders into {args.output_dir}")
 	return 0
 
 
