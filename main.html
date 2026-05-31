@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Research Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+
+<body>
+    <div class="app">
+        <header class="topbar">
+            <div class="brand-row">
+                <div class="brand">
+                    <div class="mark">RX</div>
+                    <div>
+                        <h1>Research Explorer</h1>
+                        <p>Browse classified emails, open original HTML, and inspect the attached PDFs.</p>
+                    </div>
+                </div>
+                <div class="status-pill" id="datasetStatus">Loading research index...</div>
+            </div>
+        </header>
+
+        <main class="workspace">
+            <aside class="panel sidebar">
+                <div class="sidebar-header">
+                    <div class="search">
+                        <input id="searchInput" type="search" placeholder="Search title, bank, company, tag, or date">
+                    </div>
+                    <div class="helper" id="resultSummary">Loading records...</div>
+                </div>
+                <div class="active-filters" id="activeFilters"></div>
+                <div class="filter-stacks" id="filterStacks"></div>
+                <div class="list-meta">
+                    <span id="listTitle">Emails</span>
+                    <button class="choice" id="clearFiltersBtn" type="button">Clear all</button>
+                </div>
+                <div class="list" id="emailList"></div>
+            </aside>
+
+            <section class="panel viewer">
+                <div class="viewer-toolbar">
+                    <div>
+                        <h2 class="viewer-title" id="viewerTitle">Select an email</h2>
+                        <div class="viewer-meta" id="viewerMeta"></div>
+                    </div>
+                    <div class="tabbar">
+                        <button class="tab active" id="emailTab" type="button">Email HTML</button>
+                        <button class="tab" id="pdfTab" type="button">PDF Preview</button>
+                    </div>
+                </div>
+                <div class="viewer-subhead">
+                    <div class="inline-tags" id="viewerBadges"></div>
+                    <a class="open-link" id="openSourceLink" href="#" target="_blank" rel="noopener noreferrer">Open
+                        source HTML</a>
+                </div>
+                <div class="viewer-body">
+                    <iframe class="preview-frame" id="previewFrame" title="Email preview"></iframe>
+                </div>
+            </section>
+
+            <aside class="panel inspector">
+                <div class="inspector-header">
+                    <div class="helper">Research metadata</div>
+                    <div class="status" id="inspectorStatus">No email selected</div>
+                </div>
+                <div class="scroll">
+                    <div class="section">
+                        <h3>Classification</h3>
+                        <div class="kv-grid">
+                            <div class="kv"><label>Bank</label><strong id="metaBank">-</strong></div>
+                            <div class="kv"><label>Date</label><strong id="metaDate">-</strong></div>
+                            <div class="kv"><label>Asset class</label><strong id="metaPrimary">-</strong></div>
+                            <div class="kv"><label>Market wrap</label><strong id="metaMarketWrap">-</strong></div>
+                        </div>
+                    </div>
+                    <div class="section">
+                        <h3>Asset tags</h3>
+                        <div class="meta-list" id="metaAssetTags"></div>
+                    </div>
+                    <div class="section" id="equitySection">
+                        <h3>Equity metadata</h3>
+                        <div class="note" id="equityNote">No equity metadata available.</div>
+                    </div>
+                    <div class="section">
+                        <h3>PDF attachments</h3>
+                        <div class="pdf-list" id="pdfList"></div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
