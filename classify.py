@@ -3,8 +3,11 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import logging
 import os
 import mimetypes
+import re
+import time
 from pathlib import Path
 from urllib import error, request
 
@@ -14,8 +17,79 @@ from config import default as config_defaults
 DEFAULT_MODEL = config_defaults.get("LLM_MODEL") or "gemini-2.5-flash"
 DEFAULT_BASE_URL = config_defaults.get("MODEL_BASE_URL") or "https://generativelanguage.googleapis.com/v1beta"
 DEFAULT_MAX_FILE_CHARS = 12000
+DEFAULT_REQUESTS_PER_MINUTE = 1000
 DEFAULT_SYSTEM_PROMPT = config_defaults.get("DEFAULT_SYSTEM_PROMPT")
 DEFAULT_USER_PROMPT = config_defaults.get("DEFAULT_USER_PROMPT")
+
+
+logger = logging.getLogger(__name__)
+
+
+# Ordered list of fallback models to try if the primary model is unavailable.
+FALLBACK_MODELS = [
+	"gemini-3.5-flash",
+	"gemini-2-flash-lite",
+	"gemini-3.1-flash-lite",
+	"gemini-2.5-flash-lite"
+]
+
+
+class LLMAPIError(Exception):
+	"""Raised when the LLM API returns an error response or the request fails."""
+
+	def __init__(self, code: int | None, message: str, body: str = "") -> None:
+		super().__init__(message)
+		self.code = code
+		self.message = message
+		self.body = body
+
+
+def configure_logging() -> None:
+	logging.basicConfig(
+		level=logging.INFO,
+		format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+	)
+
+
+def wait_for_rate_limit(last_request_started_at: float | None, requests_per_minute: int) -> None:
+	if last_request_started_at is None or requests_per_minute <= 0:
+		return
+
+	# Compute minimum interval between request starts (seconds per request).
+	# Use floating-point division for sub-second precision when RPM is high.
+	min_interval_seconds = 60.0 / float(requests_per_minute)
+	elapsed_seconds = time.monotonic() - last_request_started_at
+	remaining_seconds = min_interval_seconds - elapsed_seconds
+	if remaining_seconds > 0:
+		logger.info("Waiting %.3f seconds to respect the %d rpm limit", remaining_seconds, requests_per_minute)
+		# Sleep for the remaining time to ensure we don't start requests faster than allowed.
+		time.sleep(remaining_seconds)
+
+
+def parse_llm_json(response_text: str, folder_name: str) -> dict[str, object]:
+	try:
+		parsed = json.loads(response_text)
+	except json.JSONDecodeError:
+		fenced_match = re.search(r"```(?:json)?\s*(.*?)\s*```", response_text, flags=re.IGNORECASE | re.DOTALL)
+		candidate_text = fenced_match.group(1).strip() if fenced_match else response_text.strip()
+		try:
+			parsed = json.loads(candidate_text)
+		except json.JSONDecodeError:
+			json_start = min((index for index in (candidate_text.find("{"), candidate_text.find("[")) if index != -1), default=-1)
+			if json_start == -1:
+				raise SystemExit(f"LLM response for folder {folder_name} was not valid JSON")
+			json_end = max(candidate_text.rfind("}"), candidate_text.rfind("]"))
+			if json_end == -1 or json_end <= json_start:
+				raise SystemExit(f"LLM response for folder {folder_name} was not valid JSON")
+			try:
+				parsed = json.loads(candidate_text[json_start : json_end + 1])
+			except json.JSONDecodeError as exc:
+				raise SystemExit(f"LLM response for folder {folder_name} was not valid JSON: {exc}") from exc
+
+	if not isinstance(parsed, dict):
+		raise SystemExit(f"LLM response for folder {folder_name} must be a JSON object")
+
+	return parsed
 
 
 def read_text_with_fallback(file_path: Path) -> str:
@@ -192,9 +266,19 @@ def call_llm_api(
 		with request.urlopen(req, timeout=120) as response:
 			response_data = json.loads(response.read().decode("utf-8"))
 	except error.HTTPError as exc:
-		raise SystemExit(f"LLM API request failed: {exc.code} {exc.reason}") from exc
+		body = exc.read().decode("utf-8", errors="replace")
+		# Try to extract a friendly error message from the JSON body when possible.
+		message = f"{exc.code} {exc.reason}"
+		try:
+			body_json = json.loads(body)
+			if isinstance(body_json, dict):
+				err = body_json.get("error") or {}
+				message = err.get("message") or message
+		except Exception:
+			pass
+		raise LLMAPIError(exc.code, message, body) from exc
 	except error.URLError as exc:
-		raise SystemExit(f"LLM API request failed: {exc.reason}") from exc
+		raise LLMAPIError(None, str(exc.reason)) from exc
 
 	choices = response_data.get("choices") or []
 	candidates = response_data.get("candidates") or []
@@ -234,12 +318,12 @@ def render_prompt(template: str, context: dict[str, str]) -> str:
 
 def build_parser() -> argparse.ArgumentParser:
 	parser = argparse.ArgumentParser(
-		description="Call Google Gemini with the parsed contents of one email folder."
+		description="Call Google Gemini with the parsed contents of every email folder under a parsed_output root."
 	)
 	parser.add_argument(
 		"folder",
 		type=Path,
-		help="Path to one parsed email folder inside parsed_output/.",
+		help="Path to the parsed_output folder containing one or more parsed email subfolders.",
 	)
 	parser.add_argument(
 		"--prompt",
@@ -277,44 +361,144 @@ def build_parser() -> argparse.ArgumentParser:
 		default=DEFAULT_MAX_FILE_CHARS,
 		help="Maximum characters to include from each text file.",
 	)
+	parser.add_argument(
+		"--requests-per-minute",
+		type=int,
+		default=DEFAULT_REQUESTS_PER_MINUTE,
+		help="Maximum number of LLM requests to start per minute.",
+	)
 	return parser
 
 
+def gather_email_folders(root_folder: Path) -> list[Path]:
+	return sorted(path for path in root_folder.iterdir() if path.is_dir())
+
+
+def classify_folder(
+	folder: Path,
+	*,
+	api_key: str,
+	base_url: str,
+	model: str,
+	prompt_template: str,
+	max_file_chars: int,
+) -> dict[str, object]:
+	logger.info("Processing folder %s", folder.name)
+	prompt_context = {
+		"folder_name": folder.name,
+		"source_file": "emailbody.txt",
+		"pdf_attachment": build_pdf_attachment_list(folder),
+		"email_text": build_email_text(folder),
+		"pdf_text": build_pdf_text(folder),
+	}
+	full_user_prompt = render_prompt(prompt_template, prompt_context)
+
+	response_text = call_llm_api(
+		base_url=base_url,
+		api_key=api_key,
+		model=model,
+		system_prompt=DEFAULT_SYSTEM_PROMPT,
+		user_prompt=full_user_prompt,
+		folder=folder,
+	)
+
+	response_data = parse_llm_json(response_text, folder.name)
+
+	logger.info("Finished folder %s", folder.name)
+
+	return response_data
+
+
 def main() -> int:
-    parser = build_parser()
-    args = parser.parse_args()
+	parser = build_parser()
+	args = parser.parse_args()
+	configure_logging()
 
-    if not args.folder.exists() or not args.folder.is_dir():
-        raise SystemExit(f"Folder does not exist: {args.folder}")
+	if not args.folder.exists() or not args.folder.is_dir():
+		raise SystemExit(f"Folder does not exist: {args.folder}")
 
-    api_key = config_defaults.get("GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY")
-    if not api_key:
-        raise SystemExit("GEMINI_API_KEY is not set in config.py or the environment")
+	folder_paths = gather_email_folders(args.folder)
+	if not folder_paths:
+		raise SystemExit(f"No email folders found inside: {args.folder}")
 
-    prompt_template = load_prompt(args.prompt, args.prompt_file)
-    prompt_context = {
-        "folder_name": args.folder.name,
-        "source_file": "emailbody.txt",
-        "pdf_attachment": build_pdf_attachment_list(args.folder),
-        "email_text": build_email_text(args.folder),
-        "pdf_text": build_pdf_text(args.folder),
-    }
-    full_user_prompt = render_prompt(prompt_template, prompt_context)
+	api_key = config_defaults.get("GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY")
+	if not api_key:
+		raise SystemExit("GEMINI_API_KEY is not set in config.py or the environment")
 
-    response_text = call_llm_api(
-        base_url=args.base_url,
-        api_key=api_key,
-        model=args.model,
-        system_prompt=DEFAULT_SYSTEM_PROMPT,
-        user_prompt=full_user_prompt,
-        folder=args.folder,
-    )
+	prompt_template = load_prompt(args.prompt, args.prompt_file)
+	results: list[dict[str, object]] = []
+	last_request_started_at: float | None = None
 
-    if args.output is not None:
-        args.output.write_text(response_text, encoding="utf-8")
+	# Build the ordered list of models to try: primary model first, then fallbacks.
+	model_sequence = [args.model] + [m for m in FALLBACK_MODELS if m != args.model]
 
-    print(response_text)
-    return 0
+	for folder in folder_paths:
+		processed = False
+		for model in model_sequence:
+			# Respect per-minute rate limits between request starts.
+			wait_for_rate_limit(last_request_started_at, args.requests_per_minute)
+			last_request_started_at = time.monotonic()
+
+			try:
+				results.append(
+					classify_folder(
+						folder,
+						api_key=api_key,
+						base_url=args.base_url,
+						model=model,
+						prompt_template=prompt_template,
+						max_file_chars=args.max_file_chars,
+					)
+				)
+				processed = True
+				break
+			except LLMAPIError as exc:
+				# Determine whether the error should cause us to try the next fallback model.
+				msg = (exc.message or "").lower()
+				should_try_next = False
+
+				# Transient/high-demand errors -> try next model.
+				if exc.code == 503 or "unavailable" in msg or "high demand" in msg:
+					should_try_next = True
+
+				# Model not found / unsupported for this API version -> try next model.
+				if "not found" in msg or "not supported" in msg or "modelservice.listmodels" in msg or "listmodels" in msg:
+					should_try_next = True
+
+				if should_try_next:
+					logger.warning(
+						"Model %s unavailable or unsupported for folder %s: %s — trying next fallback model",
+						model,
+						folder.name,
+						exc.message,
+					)
+					continue
+				# Non-retryable API error for this folder/model: log and stop trying further models for this folder.
+				logger.error("LLM API error for folder %s with model %s: %s", folder.name, model, exc.message)
+				break
+			except SystemExit:
+				# parse_llm_json and other parts may raise SystemExit on unrecoverable errors; log and skip folder.
+				logger.exception("Failed to process folder %s due to response parsing or fatal error", folder.name)
+				break
+			except Exception:
+				logger.exception("Unexpected error processing folder %s with model %s", folder.name, model)
+				break
+
+		if not processed:
+			logger.error("All models failed for folder %s — skipping", folder.name)
+
+		response_text = json.dumps(results, ensure_ascii=False, indent=2)
+
+		if args.output is not None:
+			args.output.write_text(response_text, encoding="utf-8")
+
+	# response_text = json.dumps(results, ensure_ascii=False, indent=2)
+
+	# if args.output is not None:
+	# 	args.output.write_text(response_text, encoding="utf-8")
+
+	print(response_text)
+	return 0
 
 
 if __name__ == "__main__":
