@@ -26,8 +26,12 @@
                         <p>Browse classified emails, open original HTML, and inspect the attached PDFs.</p>
                     </div>
                 </div>
-                <div class="status-pill" id="datasetStatus">Loading research index...</div>
+                <div class="pipeline-controls">
+                    <button class="pipeline-run-btn" id="pipelineRunBtn" type="button">Run parser + classifier</button>
+                    <div class="status-pill" id="datasetStatus">Loading research index...</div>
+                </div>
             </div>
+            <div class="pipeline-banner" id="pipelineBanner" hidden></div>
         </header>
 
         <main class="workspace">

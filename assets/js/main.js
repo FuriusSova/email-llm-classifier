@@ -9,7 +9,14 @@ $(document).ready(function () {
         banks: new Set(),
         primaryTags: new Set(),
         assetTags: new Set(),
-        dates: new Set()
+        dates: new Set(),
+        pipeline: {
+            running: false,
+            phase: "idle",
+            message: "Idle",
+            error: null
+        },
+        pipelinePollTimer: null
     };
 
     const $els = {
@@ -21,6 +28,8 @@ $(document).ready(function () {
         emailList: $("#emailList"),
         listTitle: $("#listTitle"),
         clearFiltersBtn: $("#clearFiltersBtn"),
+        pipelineRunBtn: $("#pipelineRunBtn"),
+        pipelineBanner: $("#pipelineBanner"),
         viewerTitle: $("#viewerTitle"),
         viewerMeta: $("#viewerMeta"),
         viewerBadges: $("#viewerBadges"),
@@ -106,6 +115,106 @@ $(document).ready(function () {
             }
         }
         return [...counts.entries()].sort((left, right) => left[0].localeCompare(right[0]));
+    }
+
+    function renderPipelineState(pipelineState) {
+        state.pipeline = {
+            running: Boolean(pipelineState.running),
+            phase: pipelineState.phase || "idle",
+            message: pipelineState.message || "",
+            error: pipelineState.error || null
+        };
+
+        const isRunning = state.pipeline.running;
+        const phaseLabel = state.pipeline.phase === "parsing"
+            ? "Parsing"
+            : state.pipeline.phase === "classifying"
+                ? "Classifying"
+                : state.pipeline.phase === "done"
+                    ? "Finished"
+                    : state.pipeline.phase === "error"
+                        ? "Error"
+                        : "Idle";
+
+        elements.datasetStatus.textContent = state.pipeline.message || (isRunning ? `${phaseLabel}...` : "Idle");
+        elements.datasetStatus.classList.toggle("running", isRunning);
+        elements.datasetStatus.classList.toggle("done", state.pipeline.phase === "done");
+        elements.datasetStatus.classList.toggle("error", state.pipeline.phase === "error");
+
+        if (elements.pipelineRunBtn) {
+            elements.pipelineRunBtn.disabled = isRunning;
+            elements.pipelineRunBtn.textContent = isRunning ? `${phaseLabel}...` : "Run parser + classifier";
+        }
+
+        if (elements.pipelineBanner) {
+            if (isRunning || state.pipeline.phase === "done" || state.pipeline.phase === "error") {
+                elements.pipelineBanner.hidden = false;
+                elements.pipelineBanner.className = `pipeline-banner ${state.pipeline.phase}`;
+                elements.pipelineBanner.textContent = state.pipeline.error
+                    ? state.pipeline.message
+                    : state.pipeline.message || (isRunning ? `${phaseLabel}...` : "Pipeline idle");
+            } else {
+                elements.pipelineBanner.hidden = true;
+                elements.pipelineBanner.textContent = "";
+            }
+        }
+    }
+
+    async function syncPipelineStatus() {
+        try {
+            const response = await fetch("/api/pipeline/status", { cache: "no-store" });
+            if (!response.ok) {
+                return;
+            }
+            const status = await response.json();
+            renderPipelineState(status);
+            if (status.running && !state.pipelinePollTimer) {
+                state.pipelinePollTimer = window.setInterval(async () => {
+                    await syncPipelineStatus();
+                    if (!state.pipeline.running) {
+                        window.clearInterval(state.pipelinePollTimer);
+                        state.pipelinePollTimer = null;
+                        await loadRecords();
+                    }
+                }, 2000);
+            }
+            if (!status.running && state.pipelinePollTimer) {
+                window.clearInterval(state.pipelinePollTimer);
+                state.pipelinePollTimer = null;
+            }
+        } catch (error) {
+            // Ignore status refresh failures so the dashboard still loads.
+        }
+    }
+
+    async function startPipeline() {
+        try {
+            renderPipelineState({ running: true, phase: "queued", message: "Starting parsing and classification...", error: null });
+            const response = await fetch("/api/pipeline/run", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" }
+            });
+            const status = await response.json();
+            renderPipelineState(status);
+            if (response.status !== 409) {
+                if (elements.pipelineBanner) {
+                    elements.pipelineBanner.hidden = false;
+                }
+                if (status.running) {
+                    window.clearInterval(state.pipelinePollTimer);
+                    state.pipelinePollTimer = window.setInterval(async () => {
+                        await syncPipelineStatus();
+                        if (!state.pipeline.running) {
+                            window.clearInterval(state.pipelinePollTimer);
+                            state.pipelinePollTimer = null;
+                            await loadRecords();
+                        }
+                    }, 2000);
+                }
+            }
+        } catch (error) {
+            renderPipelineState({ running: false, phase: "error", message: `Unable to start pipeline: ${error.message}`, error: error.message });
+        }
     }
 
     function renderFilterGroup(title, key, entries) {
@@ -372,7 +481,10 @@ $(document).ready(function () {
         state.filtered = [...state.records];
         state.selectedId = state.records[0]?.folder_name || null;
         renderAll();
-        elements.datasetStatus.textContent = `${state.records.length} research emails loaded`;
+        if (!state.pipeline.running) {
+            elements.datasetStatus.textContent = `${state.records.length} research emails loaded`;
+            elements.datasetStatus.classList.remove("running", "done", "error");
+        }
     }
 
     // jQuery event bindings and D3 rendering for filters
@@ -382,6 +494,8 @@ $(document).ready(function () {
     });
 
     $els.clearFiltersBtn.on('click', clearFilters);
+
+    $els.pipelineRunBtn.on('click', startPipeline);
 
     // delegate clicks for filter chips and active removals
     $els.filterStacks.on('click', '[data-filter-key]', function () {
@@ -418,6 +532,7 @@ $(document).ready(function () {
 
     async function bootstrap() {
         try {
+            await syncPipelineStatus();
             await loadRecords();
         } catch (error) {
             $els.datasetStatus.text('Failed to load dashboard data');

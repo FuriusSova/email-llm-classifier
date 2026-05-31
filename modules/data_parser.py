@@ -16,8 +16,9 @@ except ImportError:  # pragma: no cover - fallback for newer PyMuPDF packaging
 	import pymupdf as fitz  # type: ignore
 
 
-DEFAULT_INPUT_DIR = Path(__file__).resolve().parent / "Data"
-DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parent / "parsed_output"
+BASE_DIR = Path(__file__).resolve().parent.parent
+DEFAULT_INPUT_DIR = BASE_DIR / "Data"
+DEFAULT_OUTPUT_DIR = BASE_DIR / "parsed_output"
 FOLDER_NAME_PATTERN = re.compile(r"^\d+$")
 
 
@@ -176,7 +177,7 @@ def move_local_assets(folder: Path, output_folder: Path) -> list[str]:
 			destination_path = destination_subfolder / source_path.name
 			if destination_path.exists():
 				destination_path.unlink()
-			shutil.move(str(source_path), str(destination_path))
+			shutil.copy2(source_path, destination_path)
 			moved_paths.append(str(destination_path))
 
 	return moved_paths

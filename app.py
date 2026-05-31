@@ -2,6 +2,7 @@ from flask import (
 	Flask,
 	render_template,
 	json,
+	jsonify,
 	request,
 	session,
 	redirect,
@@ -13,7 +14,7 @@ from flask import (
 )
 from dotenv import load_dotenv
 load_dotenv()
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from loguru import logger
 from bson import ObjectId, json_util
@@ -21,12 +22,26 @@ from bson.errors import InvalidId
 import os
 import sys
 import logging
+from threading import Lock, Thread
 import config
+from modules import classify, data_parser
 from modules.db import safe_connect_to_mongo
 
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "Data"
+PARSED_OUTPUT_DIR = BASE_DIR / "parsed_output"
+RESPONSE_JSON_PATH = BASE_DIR / "response.json"
+
+PIPELINE_LOCK = Lock()
+PIPELINE_STATE = {
+	"running": False,
+	"phase": "idle",
+	"message": "Idle",
+	"error": None,
+	"started_at": None,
+	"finished_at": None,
+}
 
 app = Flask(__name__)
 app.config.update(config.default)
@@ -55,6 +70,52 @@ def log_request(response):
 
 logging.getLogger("werkzeug").disabled = True
 
+
+def update_pipeline_state(**updates):
+	with PIPELINE_LOCK:
+		PIPELINE_STATE.update(updates)
+		return dict(PIPELINE_STATE)
+
+
+def get_pipeline_state():
+	with PIPELINE_LOCK:
+		return dict(PIPELINE_STATE)
+
+
+def run_pipeline_job():
+	try:
+		started_at = datetime.now(timezone.utc).isoformat()
+		update_pipeline_state(
+			running=True,
+			phase="parsing",
+			message="Parsing data folders...",
+			error=None,
+			started_at=started_at,
+			finished_at=None,
+		)
+		data_parser.parse_all(DATA_DIR, PARSED_OUTPUT_DIR)
+		update_pipeline_state(phase="classifying", message="Classifying parsed folders...")
+
+		api_key = config.default.get("GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY")
+		if not api_key:
+			raise SystemExit("GEMINI_API_KEY is not set in config.py or the environment")
+
+		prompt_template = config.default.get("DEFAULT_USER_PROMPT") or classify.DEFAULT_USER_PROMPT
+		classify.run_classification(
+			PARSED_OUTPUT_DIR,
+			api_key=api_key,
+			base_url=config.default.get("MODEL_BASE_URL") or classify.DEFAULT_BASE_URL,
+			model=config.default.get("LLM_MODEL") or classify.DEFAULT_MODEL,
+			prompt_template=prompt_template,
+			output_path=RESPONSE_JSON_PATH,
+			max_file_chars=classify.DEFAULT_MAX_FILE_CHARS,
+			requests_per_minute=5,
+		)
+		update_pipeline_state(running=False, phase="done", message="Parsing and classification finished", error=None, finished_at=datetime.now(timezone.utc).isoformat())
+	except Exception as exc:
+		logger.exception("Pipeline failed")
+		update_pipeline_state(running=False, phase="error", message=f"Pipeline failed: {exc}", error=str(exc), finished_at=datetime.now(timezone.utc).isoformat())
+
 #################################################################################
 #####################				Endpoints				#####################
 #################################################################################
@@ -67,6 +128,22 @@ def index():
 @app.route("/response.json")
 def response_json():
 	return send_from_directory(BASE_DIR, "response.json")
+
+
+@app.get("/api/pipeline/status")
+def pipeline_status():
+	return jsonify(get_pipeline_state())
+
+
+@app.post("/api/pipeline/run")
+def pipeline_run():
+	state = get_pipeline_state()
+	if state.get("running"):
+		return jsonify(state), 409
+
+	update_pipeline_state(running=True, phase="queued", message="Starting parsing and classification...", error=None, started_at=None, finished_at=None)
+	Thread(target=run_pipeline_job, daemon=True).start()
+	return jsonify(get_pipeline_state()), 202
 
 
 @app.route("/filestore/market_research/<folder>/<path:filename>")
@@ -86,4 +163,9 @@ def assets(filename: str):
 
 if __name__ == "__main__":
 	print("Starting the app")
-	app.run(host="0.0.0.0", port=5000, debug=app.config.get("FLASK_DEBUG", False), use_reloader=app.config.get("FLASK_DEBUG", False))
+	app.run(
+		host="0.0.0.0",
+		port=5000,
+		debug=app.config.get("FLASK_DEBUG", False),
+		use_reloader=False,
+	)
