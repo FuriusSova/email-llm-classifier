@@ -487,15 +487,10 @@ def main() -> int:
 		if not processed:
 			logger.error("All models failed for folder %s — skipping", folder.name)
 
-		response_text = json.dumps(results, ensure_ascii=False, indent=2)
+	response_text = json.dumps(results, ensure_ascii=False, indent=2)
 
-		if args.output is not None:
-			args.output.write_text(response_text, encoding="utf-8")
-
-	# response_text = json.dumps(results, ensure_ascii=False, indent=2)
-
-	# if args.output is not None:
-	# 	args.output.write_text(response_text, encoding="utf-8")
+	if args.output is not None:
+		args.output.write_text(response_text, encoding="utf-8")
 
 	print(response_text)
 	return 0
