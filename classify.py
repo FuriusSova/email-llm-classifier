@@ -1,21 +1,24 @@
 from __future__ import annotations
+from __future__ import annotations
 
 import argparse
-import base64
 import json
+import logging
 import os
-import mimetypes
 from pathlib import Path
 from urllib import error, request
 
 from config import default as config_defaults
 
 
-DEFAULT_MODEL = config_defaults.get("LLM_MODEL") or "gemini-2.5-flash"
-DEFAULT_BASE_URL = config_defaults.get("MODEL_BASE_URL") or "https://generativelanguage.googleapis.com/v1beta"
-DEFAULT_MAX_FILE_CHARS = 12000
+DEFAULT_MODEL = config_defaults.get("OLLAMA_MODEL") or "qwen3:4b"
+DEFAULT_BASE_URL = config_defaults.get("OLLAMA_BASE_URL") or "http://localhost:11434"
+DEFAULT_TIMEOUT_SECONDS = None
 DEFAULT_SYSTEM_PROMPT = config_defaults.get("DEFAULT_SYSTEM_PROMPT")
 DEFAULT_USER_PROMPT = config_defaults.get("DEFAULT_USER_PROMPT")
+
+
+logger = logging.getLogger(__name__)
 
 
 def read_text_with_fallback(file_path: Path) -> str:
@@ -33,43 +36,6 @@ def gather_text_files(folder: Path) -> list[Path]:
 		for path in folder.rglob("*.txt")
 		if path.is_file() and path.name.lower() not in {"llm_response.txt"}
 	)
-
-
-def gather_asset_files(folder: Path) -> list[Path]:
-	asset_roots = [folder / "inline", folder / "thumbs"]
-	assets: list[Path] = []
-	for asset_root in asset_roots:
-		if not asset_root.exists():
-			continue
-		assets.extend(path for path in asset_root.rglob("*") if path.is_file())
-	return sorted(assets)
-
-
-def build_folder_context(folder: Path, max_file_chars: int) -> str:
-	parts: list[str] = [f"Folder: {folder.name}", f"Path: {folder}"]
-
-	text_files = gather_text_files(folder)
-	if text_files:
-		parts.append("Text files:")
-		for text_file in text_files:
-			relative_path = text_file.relative_to(folder)
-			text = read_text_with_fallback(text_file)
-			truncated = False
-			if len(text) > max_file_chars:
-				text = text[:max_file_chars].rstrip()
-				truncated = True
-			parts.append(f"--- {relative_path} ---")
-			parts.append(text)
-			if truncated:
-				parts.append("[TRUNCATED]")
-
-	asset_files = gather_asset_files(folder)
-	if asset_files:
-		parts.append("Image files:")
-		for asset_file in asset_files:
-			parts.append(str(asset_file.relative_to(folder)))
-
-	return "\n\n".join(parts).strip()
 
 
 def load_prompt(prompt: str | None, prompt_file: Path | None) -> str:
@@ -105,108 +71,53 @@ def build_pdf_text(folder: Path) -> str:
 	return "\n\n".join(pdf_texts).strip()
 
 
-def gather_pdf_files(folder: Path) -> list[Path]:
-	return sorted(path for path in folder.glob("*.pdf") if path.is_file())
-
-
-def gather_image_files(folder: Path) -> list[Path]:
-	image_roots = [folder / "inline", folder / "thumbs"]
-	image_files: list[Path] = []
-	for image_root in image_roots:
-		if not image_root.exists():
-			continue
-		image_files.extend(path for path in image_root.rglob("*") if path.is_file())
-	return sorted(image_files)
-
-
-def guess_mime_type(file_path: Path) -> str:
-	mime_type, _ = mimetypes.guess_type(file_path.name)
-	if mime_type:
-		return mime_type
-	if file_path.suffix.lower() == ".pdf":
-		return "application/pdf"
-	return "application/octet-stream"
-
-
-def build_binary_parts(folder: Path) -> list[dict[str, dict[str, str]]]:
-	parts: list[dict[str, dict[str, str]]] = []
-
-	for pdf_file in gather_pdf_files(folder):
-		parts.append(
-			{
-				"inline_data": {
-					"mime_type": guess_mime_type(pdf_file),
-					"data": base64.b64encode(pdf_file.read_bytes()).decode("ascii"),
-				},
-			}
-		)
-
-	for image_file in gather_image_files(folder):
-		parts.append(
-			{
-				"inline_data": {
-					"mime_type": guess_mime_type(image_file),
-					"data": base64.b64encode(image_file.read_bytes()).decode("ascii"),
-				},
-			}
-		)
-
-	return parts
-
-
 def call_llm_api(
 	*,
 	base_url: str,
-	api_key: str,
 	model: str,
 	system_prompt: str,
 	user_prompt: str,
-	folder: Path,
+	timeout_seconds: int | None,
 ) -> str:
+	logger.info("Sending prompt to Ollama model %s at %s", model, base_url)
 	payload = {
-		"systemInstruction": {
-			"parts": [{"text": system_prompt}],
-		},
-		"contents": [
-			{
-				"role": "user",
-				"parts": [{"text": user_prompt}, *build_binary_parts(folder)],
-			}
+		"model": model,
+		"messages": [
+			{"role": "system", "content": system_prompt},
+			{"role": "user", "content": user_prompt},
 		],
-		"generationConfig": {
-			"temperature": 0,
-		},
+		"stream": False,
+		"options": {"temperature": 0},
 	}
 
-	endpoint = f"{base_url.rstrip('/')}/models/{model}:generateContent?key={api_key}"
+	endpoint = f"{base_url.rstrip('/')}/api/chat"
 	req = request.Request(
 		endpoint,
 		data=json.dumps(payload).encode("utf-8"),
-		headers={
-			"Content-Type": "application/json",
-		},
+		headers={"Content-Type": "application/json"},
 		method="POST",
 	)
 
 	try:
-		with request.urlopen(req, timeout=120) as response:
+		with request.urlopen(req, timeout=timeout_seconds) as response:
 			response_data = json.loads(response.read().decode("utf-8"))
+	except TimeoutError as exc:
+		timeout_label = "indefinitely" if timeout_seconds is None else f"after {timeout_seconds} seconds"
+		raise SystemExit(
+			f"Ollama request timed out {timeout_label}. "
+			"Try a smaller model or a shorter input folder."
+		) from exc
 	except error.HTTPError as exc:
-		raise SystemExit(f"LLM API request failed: {exc.code} {exc.reason}") from exc
+		raise SystemExit(f"Ollama request failed: {exc.code} {exc.reason}") from exc
 	except error.URLError as exc:
-		raise SystemExit(f"LLM API request failed: {exc.reason}") from exc
+		raise SystemExit(f"Ollama request failed: {exc.reason}") from exc
 
-	choices = response_data.get("choices") or []
-	candidates = response_data.get("candidates") or []
-	if not candidates:
-		raise SystemExit("Gemini API response did not include any candidates")
-
-	content = candidates[0].get("content") or {}
-	parts = content.get("parts") or []
-	texts = [part.get("text", "") for part in parts if isinstance(part, dict)]
-	response_text = "".join(texts).strip()
+	message = response_data.get("message") or {}
+	response_text = (message.get("content") or "").strip()
 	if not response_text:
-		raise SystemExit("Gemini API response did not include text content")
+		raise SystemExit("Ollama API response did not include message content")
+
+	logger.info("Received %d characters from Ollama", len(response_text))
 
 	return response_text
 
@@ -234,7 +145,7 @@ def render_prompt(template: str, context: dict[str, str]) -> str:
 
 def build_parser() -> argparse.ArgumentParser:
 	parser = argparse.ArgumentParser(
-		description="Call Google Gemini with the parsed contents of one email folder."
+		description="Call a local Ollama model with the parsed contents of one email folder."
 	)
 	parser.add_argument(
 		"folder",
@@ -257,13 +168,19 @@ def build_parser() -> argparse.ArgumentParser:
 		"--model",
 		type=str,
 		default=DEFAULT_MODEL,
-		help="Model name to send to the API.",
+		help="Local Ollama model name to send to the API.",
 	)
 	parser.add_argument(
 		"--base-url",
 		type=str,
 		default=DEFAULT_BASE_URL,
-		help="Base URL for the Gemini API.",
+		help="Base URL for the local Ollama API.",
+	)
+	parser.add_argument(
+		"--timeout",
+		type=int,
+		default=DEFAULT_TIMEOUT_SECONDS,
+		help="Timeout in seconds to wait for the Ollama response. Use 0 or omit the flag to wait indefinitely.",
 	)
 	parser.add_argument(
 		"--output",
@@ -272,49 +189,76 @@ def build_parser() -> argparse.ArgumentParser:
 		help="Optional file to save the model response.",
 	)
 	parser.add_argument(
-		"--max-file-chars",
-		type=int,
-		default=DEFAULT_MAX_FILE_CHARS,
-		help="Maximum characters to include from each text file.",
+		"--log-file",
+		type=Path,
+		default=None,
+		help="Optional file to write progress logs to.",
+	)
+	parser.add_argument(
+		"--verbose",
+		action="store_true",
+		help="Show debug-level progress logs on the console.",
 	)
 	return parser
 
 
+def configure_logging(verbose: bool, log_file: Path | None) -> None:
+	log_level = logging.DEBUG if verbose else logging.INFO
+	logging.basicConfig(
+		level=log_level,
+		format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+	)
+
+	if log_file is not None:
+		file_handler = logging.FileHandler(log_file, encoding="utf-8")
+		file_handler.setLevel(log_level)
+		file_handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
+		logging.getLogger().addHandler(file_handler)
+
+
 def main() -> int:
-    parser = build_parser()
-    args = parser.parse_args()
+	parser = build_parser()
+	args = parser.parse_args()
+	configure_logging(args.verbose, args.log_file)
 
-    if not args.folder.exists() or not args.folder.is_dir():
-        raise SystemExit(f"Folder does not exist: {args.folder}")
+	if not args.folder.exists() or not args.folder.is_dir():
+		raise SystemExit(f"Folder does not exist: {args.folder}")
 
-    api_key = config_defaults.get("GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY")
-    if not api_key:
-        raise SystemExit("GEMINI_API_KEY is not set in config.py or the environment")
+	logger.info("Starting classification for folder %s", args.folder)
 
-    prompt_template = load_prompt(args.prompt, args.prompt_file)
-    prompt_context = {
-        "folder_name": args.folder.name,
-        "source_file": "emailbody.txt",
-        "pdf_attachment": build_pdf_attachment_list(args.folder),
-        "email_text": build_email_text(args.folder),
-        "pdf_text": build_pdf_text(args.folder),
-    }
-    full_user_prompt = render_prompt(prompt_template, prompt_context)
+	prompt_template = load_prompt(args.prompt, args.prompt_file)
+	logger.debug("Loaded prompt template (%d characters)", len(prompt_template))
+	prompt_context = {
+		"folder_name": args.folder.name,
+		"source_file": "emailbody.txt",
+		"pdf_attachment": build_pdf_attachment_list(args.folder),
+		"email_text": build_email_text(args.folder),
+		"pdf_text": build_pdf_text(args.folder),
+	}
+	logger.debug(
+		"Prompt context prepared: folder_name=%s, email_text=%d chars, pdf_text=%d chars",
+		prompt_context["folder_name"],
+		len(prompt_context["email_text"]),
+		len(prompt_context["pdf_text"]),
+	)
+	full_user_prompt = render_prompt(prompt_template, prompt_context)
+	logger.debug("Rendered user prompt (%d characters)", len(full_user_prompt))
 
-    response_text = call_llm_api(
-        base_url=args.base_url,
-        api_key=api_key,
-        model=args.model,
-        system_prompt=DEFAULT_SYSTEM_PROMPT,
-        user_prompt=full_user_prompt,
-        folder=args.folder,
-    )
+	response_text = call_llm_api(
+		base_url=args.base_url,
+		model=args.model,
+		system_prompt=DEFAULT_SYSTEM_PROMPT,
+		user_prompt=full_user_prompt,
+		timeout_seconds=None if args.timeout in (None, 0) else args.timeout,
+	)
+	logger.info("LLM processing completed successfully")
 
-    if args.output is not None:
-        args.output.write_text(response_text, encoding="utf-8")
+	if args.output is not None:
+		args.output.write_text(response_text, encoding="utf-8")
+		logger.info("Saved response to %s", args.output)
 
-    print(response_text)
-    return 0
+	print(response_text)
+	return 0
 
 
 if __name__ == "__main__":

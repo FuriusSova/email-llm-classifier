@@ -31,9 +31,8 @@ def load_env_file(env_path: Path) -> None:
 load_env_file(Path(__file__).resolve().parent / ".env")
 
 default = {
-    "GEMINI_API_KEY": os.environ.get("GEMINI_API_KEY", ""),
-    "LLM_MODEL": os.environ.get("LLM_MODEL", "gemini-2.5-flash"),
-    "MODEL_BASE_URL": os.environ.get("MODEL_BASE_URL", "https://generativelanguage.googleapis.com/v1beta"),
+  "OLLAMA_MODEL": os.environ.get("OLLAMA_MODEL", "qwen3:4b"),
+  "OLLAMA_BASE_URL": os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434"),
     "FLASK_APP": os.environ.get("FLASK_APP", "app.py"),
     "FLASK_DEBUG": os.environ.get("FLASK_DEBUG", False),
     "DEFAULT_MONGO_URI": os.environ.get("DEFAULT_MONGO_URI", "mongodb://admin:password@localhost:27017/?authSource=admin"),
