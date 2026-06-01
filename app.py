@@ -60,6 +60,17 @@ app.logger.handlers.clear()
 app.logger.addHandler(logging.StreamHandler(sys.stdout))
 app.logger.setLevel(logging.INFO)
 
+root_logger = logging.getLogger()
+root_logger.setLevel(logging.INFO)
+if not any(isinstance(handler, logging.StreamHandler) for handler in root_logger.handlers):
+	root_handler = logging.StreamHandler(sys.stdout)
+	root_handler.setLevel(logging.INFO)
+	root_handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
+	root_logger.addHandler(root_handler)
+
+logging.getLogger("modules.classify").setLevel(logging.INFO)
+logging.getLogger("modules.data_parser").setLevel(logging.INFO)
+
 # log requests with nice formatting
 @app.after_request
 def log_request(response):
@@ -84,6 +95,7 @@ def get_pipeline_state():
 
 def run_pipeline_job():
 	try:
+		classify.configure_logging()
 		started_at = datetime.now(timezone.utc).isoformat()
 		update_pipeline_state(
 			running=True,
@@ -108,8 +120,7 @@ def run_pipeline_job():
 			model=config.default.get("LLM_MODEL") or classify.DEFAULT_MODEL,
 			prompt_template=prompt_template,
 			output_path=RESPONSE_JSON_PATH,
-			max_file_chars=classify.DEFAULT_MAX_FILE_CHARS,
-			requests_per_minute=5,
+			requests_per_minute=1000,
 		)
 		update_pipeline_state(running=False, phase="done", message="Parsing and classification finished", error=None, finished_at=datetime.now(timezone.utc).isoformat())
 	except Exception as exc:

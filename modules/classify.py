@@ -8,6 +8,7 @@ import os
 import mimetypes
 import re
 import time
+import sys
 from pathlib import Path
 from urllib import error, request
 
@@ -16,8 +17,7 @@ from config import default as config_defaults
 
 DEFAULT_MODEL = config_defaults.get("LLM_MODEL") or "gemini-2.5-flash"
 DEFAULT_BASE_URL = config_defaults.get("MODEL_BASE_URL") or "https://generativelanguage.googleapis.com/v1beta"
-DEFAULT_MAX_FILE_CHARS = 12000
-DEFAULT_REQUESTS_PER_MINUTE = 5
+DEFAULT_REQUESTS_PER_MINUTE = 1000
 DEFAULT_SYSTEM_PROMPT = config_defaults.get("DEFAULT_SYSTEM_PROMPT")
 DEFAULT_USER_PROMPT = config_defaults.get("DEFAULT_USER_PROMPT")
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -31,7 +31,6 @@ logger = logging.getLogger(__name__)
 # Ordered list of fallback models to try if the primary model is unavailable.
 FALLBACK_MODELS = [
 	"gemini-3.5-flash",
-	"gemini-2-flash-lite",
 	"gemini-3.1-flash-lite",
 	"gemini-2.5-flash-lite"
 ]
@@ -51,6 +50,8 @@ def configure_logging() -> None:
 	logging.basicConfig(
 		level=logging.INFO,
 		format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+		stream=sys.stdout,
+		force=True,
 	)
 
 
@@ -122,7 +123,7 @@ def gather_asset_files(folder: Path) -> list[Path]:
 	return sorted(assets)
 
 
-def build_folder_context(folder: Path, max_file_chars: int) -> str:
+def build_folder_context(folder: Path) -> str:
 	parts: list[str] = [f"Folder: {folder.name}", f"Path: {folder}"]
 
 	text_files = gather_text_files(folder)
@@ -131,14 +132,8 @@ def build_folder_context(folder: Path, max_file_chars: int) -> str:
 		for text_file in text_files:
 			relative_path = text_file.relative_to(folder)
 			text = read_text_with_fallback(text_file)
-			truncated = False
-			if len(text) > max_file_chars:
-				text = text[:max_file_chars].rstrip()
-				truncated = True
 			parts.append(f"--- {relative_path} ---")
 			parts.append(text)
-			if truncated:
-				parts.append("[TRUNCATED]")
 
 	asset_files = gather_asset_files(folder)
 	if asset_files:
@@ -390,19 +385,12 @@ def build_parser() -> argparse.ArgumentParser:
 		help="Optional file to save the model response.",
 	)
 	parser.add_argument(
-		"--max-file-chars",
-		type=int,
-		default=DEFAULT_MAX_FILE_CHARS,
-		help="Maximum characters to include from each text file.",
-	)
-	parser.add_argument(
 		"--requests-per-minute",
 		type=int,
 		default=DEFAULT_REQUESTS_PER_MINUTE,
 		help="Maximum number of LLM requests to start per minute.",
 	)
 	return parser
-
 
 def gather_email_folders(root_folder: Path) -> list[Path]:
 	return sorted(path for path in root_folder.iterdir() if path.is_dir())
@@ -415,7 +403,6 @@ def classify_folder(
 	base_url: str,
 	model: str,
 	prompt_template: str,
-	max_file_chars: int,
 ) -> dict[str, object]:
 	logger.info("Processing folder %s", folder.name)
 	prompt_context = {
@@ -451,7 +438,6 @@ def run_classification(
 	model: str,
 	prompt_template: str,
 	output_path: Path | None = None,
-	max_file_chars: int = DEFAULT_MAX_FILE_CHARS,
 	requests_per_minute: int = DEFAULT_REQUESTS_PER_MINUTE,
 ) -> list[dict[str, object]]:
 	if not root_folder.exists() or not root_folder.is_dir():
@@ -479,7 +465,6 @@ def run_classification(
 						base_url=base_url,
 						model=candidate_model,
 						prompt_template=prompt_template,
-						max_file_chars=max_file_chars,
 					)
 				)
 				processed = True
@@ -536,7 +521,6 @@ def main() -> int:
 		model=args.model,
 		prompt_template=prompt_template,
 		output_path=args.output,
-		max_file_chars=args.max_file_chars,
 		requests_per_minute=args.requests_per_minute,
 	)
 	print(json.dumps(results, ensure_ascii=False, indent=2))

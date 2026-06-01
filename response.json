@@ -57,8 +57,7 @@
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": [],
-    "source_file": "emailbody.txt"
+    "pdf_attachment": []
   },
   {
     "folder_name": "035241",
@@ -95,10 +94,10 @@
     "bank": "Union Bancaire Privée, UBP SA",
     "date": "2026-04-17",
     "market_wrap": "NO",
-    "primary_asset_tag": "Equity",
+    "primary_asset_tag": "Fixed Income",
     "asset_tags": [
-      "Equity",
-      "Portfolio Strategy"
+      "Fixed Income",
+      "Credit Strategy"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
@@ -180,11 +179,14 @@
     "primary_asset_tag": "Commodities",
     "asset_tags": [
       "Commodities",
-      "Energy"
+      "Energy",
+      "Macro",
+      "Emerging Markets"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": []
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035249",
@@ -218,15 +220,27 @@
   },
   {
     "folder_name": "035251",
-    "bank": "Julius Baer",
+    "bank": "Julius Baer Group",
     "date": "2026-04-09",
     "market_wrap": "NO",
-    "primary_asset_tag": "Macro",
+    "primary_asset_tag": "Equity",
     "asset_tags": [
-      "Macro",
-      "Developed Markets",
-      "FX",
-      "CHF"
+      "Equity",
+      "Portfolio Strategy"
+    ],
+    "companies_mentioned": [],
+    "industry_subindustry": [],
+    "pdf_attachment": []
+  },
+  {
+    "folder_name": "035252",
+    "bank": "Julius Baer Group",
+    "date": "2026-04-02",
+    "market_wrap": "NO",
+    "primary_asset_tag": "Commodities",
+    "asset_tags": [
+      "Commodities",
+      "Metals"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
@@ -241,14 +255,13 @@
     "primary_asset_tag": "Equity",
     "asset_tags": [
       "Equity",
-      "Company Research",
       "Portfolio Strategy",
       "Thematic Investing"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [
-      "FINANCIAL SERVICES > Real Estate",
       "FINANCIAL SERVICES > Banks",
+      "FINANCIAL SERVICES > Real Estate",
       "TECHNOLOGY > Semiconductors",
       "INDUSTRIALS > Aerospace & Defense"
     ],
@@ -267,7 +280,8 @@
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": []
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035255",
@@ -356,7 +370,8 @@
     "industry_subindustry": [
       "HEALTHCARE > Biotechnology"
     ],
-    "pdf_attachment": []
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035260",
@@ -476,8 +491,7 @@
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": [],
-    "source_file": "emailbody.txt"
+    "pdf_attachment": []
   },
   {
     "folder_name": "035266",
@@ -490,11 +504,10 @@
       "Company Research"
     ],
     "companies_mentioned": [
-      "Miniso",
-      "Yonghui"
+      "Miniso"
     ],
     "industry_subindustry": [
-      "CONSUMER CYCLICALS > Retail"
+      "CONSUMER CYCLICALS > Branded Consumer Goods"
     ],
     "pdf_attachment": [],
     "source_file": "emailbody.txt"
@@ -561,15 +574,17 @@
     ],
     "companies_mentioned": [
       "Archera",
-      "Microsoft",
-      "Amazon Web Services",
       "SNOW",
-      "MDB"
+      "MDB",
+      "Microsoft",
+      "Amazon Web Services"
     ],
     "industry_subindustry": [
-      "TECHNOLOGY > IT Services"
+      "TECHNOLOGY > Internet",
+      "TECHNOLOGY > Software"
     ],
-    "pdf_attachment": []
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035271",
@@ -623,15 +638,16 @@
     "market_wrap": "NO",
     "primary_asset_tag": "Portfolio Strategy",
     "asset_tags": [
+      "Equity",
       "Portfolio Strategy",
-      "Macro",
       "Fixed Income",
       "Credit Strategy",
       "Rates Strategy",
-      "Equity",
-      "Thematic Investing",
       "Commodities",
-      "Metals"
+      "Metals",
+      "Macro",
+      "Developed Markets",
+      "Emerging Markets"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
@@ -662,7 +678,9 @@
     "asset_tags": [
       "Commodities",
       "Energy",
-      "Metals"
+      "Metals",
+      "Transportation",
+      "Shipping"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
@@ -706,7 +724,7 @@
   },
   {
     "folder_name": "035279",
-    "bank": "UBP",
+    "bank": "Union Bancaire Privée",
     "date": "2026-04-01",
     "market_wrap": "NO",
     "primary_asset_tag": "FX",
@@ -717,7 +735,8 @@
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": []
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035280",
@@ -727,7 +746,7 @@
     "primary_asset_tag": "Equity",
     "asset_tags": [
       "Equity",
-      "Portfolio Strategy"
+      "Company Research"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [
@@ -789,27 +808,28 @@
     "primary_asset_tag": "Equity",
     "asset_tags": [
       "Equity",
-      "Portfolio Strategy"
+      "Company Research"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [
       "CONSUMER CYCLICALS > Automobiles"
     ],
-    "pdf_attachment": []
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035285",
     "bank": "Deutsche Bank",
     "date": "2026-04-09",
     "market_wrap": "NO",
-    "primary_asset_tag": "Fixed Income",
+    "primary_asset_tag": "Macro",
     "asset_tags": [
-      "Fixed Income",
-      "Rates Strategy",
       "Macro",
       "Developed Markets",
       "Commodities",
-      "Energy"
+      "Energy",
+      "Fixed Income",
+      "Rates Strategy"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
@@ -917,16 +937,18 @@
       "Company Research"
     ],
     "companies_mentioned": [
+      "TSMC",
       "Nvidia",
       "Google",
-      "TSMC",
       "Intel",
+      "Broadcom",
       "MediaTek"
     ],
     "industry_subindustry": [
       "TECHNOLOGY > Semiconductors"
     ],
-    "pdf_attachment": []
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035293",
@@ -970,17 +992,14 @@
       "Merck",
       "Rocket Pharmaceuticals",
       "Viking Therapeutics",
-      "Bristol-Myers Squibb",
-      "Gilead Sciences",
-      "Arcellx, Inc.",
-      "Galapagos NV",
-      "Ouro Medicines"
+      "Bristol-Myers Squibb"
     ],
     "industry_subindustry": [
       "HEALTHCARE > Pharmaceuticals",
       "HEALTHCARE > Biotechnology"
     ],
-    "pdf_attachment": []
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035296",
@@ -990,9 +1009,7 @@
     "primary_asset_tag": "Equity",
     "asset_tags": [
       "Equity",
-      "Company Research",
-      "Commodities",
-      "Metals"
+      "Company Research"
     ],
     "companies_mentioned": [
       "Antofagasta",
@@ -1002,7 +1019,8 @@
       "ArcelorMittal"
     ],
     "industry_subindustry": [
-      "BASIC MATERIALS > Metals & Mining"
+      "BASIC MATERIALS > Metals & Mining",
+      "BASIC MATERIALS > Steel"
     ],
     "pdf_attachment": [],
     "source_file": "emailbody.txt"
@@ -1016,27 +1034,25 @@
     "asset_tags": [
       "Fixed Income",
       "Rates Strategy",
-      "Macro",
-      "Emerging Markets"
-    ],
-    "companies_mentioned": [],
-    "industry_subindustry": [],
-    "pdf_attachment": []
-  },
-  {
-    "folder_name": "035298",
-    "bank": "Goldman Sachs",
-    "date": "2026-04-09",
-    "market_wrap": "NO",
-    "primary_asset_tag": "Macro",
-    "asset_tags": [
-      "Macro",
-      "Developed Markets",
       "Emerging Markets"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
     "pdf_attachment": [],
+    "source_file": "emailbody.txt"
+  },
+  {
+    "folder_name": "035298",
+    "bank": "Goldman Sachs",
+    "date": "2026-04-09",
+    "market_wrap": "YES",
+    "primary_asset_tag": "Market Wrap",
+    "asset_tags": [
+      "Market Wrap"
+    ],
+    "companies_mentioned": [],
+    "industry_subindustry": [],
+    "pdf_attachment": null,
     "source_file": "emailbody.txt"
   },
   {
@@ -1075,8 +1091,7 @@
       "NVDA",
       "AMD",
       "TXN",
-      "ADI",
-      "NXP"
+      "ADI"
     ],
     "industry_subindustry": [
       "TECHNOLOGY > Semiconductors"
@@ -1095,14 +1110,14 @@
     ],
     "companies_mentioned": [
       "Tencent Holdings Ltd.",
-      "AliCloud",
-      "Baidu Cloud",
-      "Alibaba"
+      "Alibaba",
+      "Baidu"
     ],
     "industry_subindustry": [
-      "TECHNOLOGY > IT Services"
+      "TECHNOLOGY > Internet"
     ],
-    "pdf_attachment": []
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035302",
@@ -1116,7 +1131,8 @@
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": []
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035303",
@@ -1161,34 +1177,14 @@
       "Zions Bancorporation",
       "Huntington",
       "Goldman Sachs",
-      "UMB Financial",
-      "Atlantic Union Bank",
-      "Bank of America",
-      "BNY Mellon",
-      "Citigroup",
-      "Citizens Financial Group",
-      "Cullen/Frost",
-      "Customers Bank",
-      "East West Bancorp",
-      "Fifth Third Bancorp",
-      "Flagstar Bank",
-      "JPMorgan Chase",
-      "KeyCorp",
-      "M&T Bank",
-      "Northern Trust",
-      "PNC Financial Services",
-      "Regions Financial Corp",
-      "Simmons First National",
-      "State Street",
-      "Truist Financial Corp",
-      "U.S. Bancorp",
-      "Valley National",
-      "Wells Fargo"
+      "UMB Financial"
     ],
     "industry_subindustry": [
-      "FINANCIAL SERVICES > Banks"
+      "FINANCIAL SERVICES > Banks",
+      "FINANCIAL SERVICES > Capital Markets"
     ],
-    "pdf_attachment": []
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035306",
@@ -1221,7 +1217,7 @@
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": [],
+    "pdf_attachment": null,
     "source_file": "emailbody.txt"
   },
   {
@@ -1233,13 +1229,12 @@
     "asset_tags": [
       "Macro",
       "Developed Markets",
-      "Emerging Markets",
-      "Commodities",
-      "Energy"
+      "Emerging Markets"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": []
+    "pdf_attachment": null,
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035309",
@@ -1253,7 +1248,7 @@
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": [],
+    "pdf_attachment": null,
     "source_file": "emailbody.txt"
   },
   {
@@ -1285,11 +1280,11 @@
     "companies_mentioned": [
       "Apple",
       "TSMC",
-      "SEMCO",
-      "Broadcom",
-      "AMD"
+      "AMD",
+      "Broadcom"
     ],
     "industry_subindustry": [
+      "TECHNOLOGY > Hardware",
       "TECHNOLOGY > Semiconductors"
     ],
     "pdf_attachment": [],
@@ -1338,19 +1333,18 @@
     "asset_tags": [
       "Equity",
       "Company Research",
-      "Portfolio Strategy",
-      "Thematics"
+      "Thematic Investing"
     ],
     "companies_mentioned": [
       "STX",
-      "WDC",
-      "Novo Nordisk"
+      "WDC"
     ],
     "industry_subindustry": [
       "TECHNOLOGY > Hardware",
       "HEALTHCARE > Pharmaceuticals"
     ],
-    "pdf_attachment": []
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035315",
@@ -1435,9 +1429,9 @@
       "KEY"
     ],
     "industry_subindustry": [
-      "ENERGY > Oil Services"
+      "ENERGY > Oil"
     ],
-    "pdf_attachment": [],
+    "pdf_attachment": null,
     "source_file": "emailbody.txt"
   },
   {
@@ -1540,7 +1534,7 @@
   },
   {
     "folder_name": "035325",
-    "bank": "Deutsche Bank Group",
+    "bank": "Deutsche Bank",
     "date": "2026-04-10",
     "market_wrap": "NO",
     "primary_asset_tag": "Macro",
@@ -1550,7 +1544,8 @@
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": []
+    "pdf_attachment": null,
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035326",
@@ -1571,7 +1566,7 @@
   {
     "folder_name": "035327",
     "bank": "UBP",
-    "date": "2026-04-04",
+    "date": "2026-04-10",
     "market_wrap": "YES",
     "primary_asset_tag": "Market Wrap",
     "asset_tags": [
@@ -1601,25 +1596,70 @@
     "folder_name": "035329",
     "bank": "Deutsche Bank",
     "date": "2026-04-10",
-    "market_wrap": "YES",
-    "primary_asset_tag": "Market Wrap",
+    "market_wrap": "NO",
+    "primary_asset_tag": "Equity",
     "asset_tags": [
-      "Market Wrap"
+      "Equity",
+      "Company Research",
+      "Portfolio Strategy",
+      "Fixed Income",
+      "Credit Strategy",
+      "Rates Strategy",
+      "FX",
+      "USD",
+      "Macro",
+      "Developed Markets",
+      "Emerging Markets",
+      "Thematics"
     ],
-    "companies_mentioned": [],
-    "industry_subindustry": [],
-    "pdf_attachment": [],
-    "source_file": "emailbody.txt"
+    "companies_mentioned": [
+      "ALSTOM SA",
+      "AYVENS",
+      "PageGroup",
+      "ING",
+      "SKF",
+      "THALES",
+      "AIRBUS",
+      "CONVATEC",
+      "NORDEX",
+      "TRATON",
+      "DEMANT",
+      "DIASORIN",
+      "DUERR",
+      "WHITBREAD",
+      "Delivery Hero",
+      "TAG Immobilien"
+    ],
+    "industry_subindustry": [
+      "Industrials > Machinery",
+      "Financial Services > Specialty Finance",
+      "Consumer Cyclicals > Business Services",
+      "Financial Services > Banks",
+      "Industrials > Aerospace & Defense",
+      "Healthcare > Medical Technology",
+      "Energy > Clean Energy",
+      "Consumer Cyclicals > Automobiles",
+      "Healthcare > Life Sciences",
+      "Consumer Cyclicals > Lodging",
+      "Basic Materials > Chemicals",
+      "Technology > Internet",
+      "Financial Services > Diversified Financials",
+      "Consumer Staples > Beverages",
+      "Financial Services > Real Estate",
+      "Technology > Semiconductors",
+      "Financial Services > Capital Markets"
+    ],
+    "pdf_attachment": []
   },
   {
     "folder_name": "035330",
-    "bank": "Banque Pictet & Cie SA",
+    "bank": "Pictet",
     "date": "Unknown",
     "market_wrap": "NO",
     "primary_asset_tag": "Equity",
     "asset_tags": [
       "Equity",
-      "Company Research"
+      "Portfolio Strategy"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
@@ -1628,7 +1668,7 @@
   },
   {
     "folder_name": "035331",
-    "bank": "JPMorgan",
+    "bank": "JPMorganChase",
     "date": "2026-04-09",
     "market_wrap": "NO",
     "primary_asset_tag": "Macro",
@@ -1639,8 +1679,7 @@
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": [],
-    "source_file": "emailbody.txt"
+    "pdf_attachment": []
   },
   {
     "folder_name": "035332",
@@ -1659,7 +1698,7 @@
   },
   {
     "folder_name": "035333",
-    "bank": "Union Bancaire Privée, UBP SA",
+    "bank": "UBP",
     "date": "2026-04-09",
     "market_wrap": "NO",
     "primary_asset_tag": "Equity",
@@ -1668,7 +1707,7 @@
       "Company Research"
     ],
     "companies_mentioned": [
-      "TECHNIP ENERGIES"
+      "Technip Energies"
     ],
     "industry_subindustry": [
       "ENERGY > Energy"
@@ -1679,9 +1718,23 @@
     "source_file": "emailbody.txt"
   },
   {
+    "folder_name": "035334",
+    "bank": "Goldman Sachs",
+    "date": "2026-04-10",
+    "market_wrap": "YES",
+    "primary_asset_tag": "Market Wrap",
+    "asset_tags": [
+      "Market Wrap"
+    ],
+    "companies_mentioned": [],
+    "industry_subindustry": [],
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
+  },
+  {
     "folder_name": "035335",
     "bank": "UBS",
-    "date": "2020-04-10",
+    "date": "2026-04-10",
     "market_wrap": "YES",
     "primary_asset_tag": "Market Wrap",
     "asset_tags": [
@@ -1699,11 +1752,15 @@
     "market_wrap": "NO",
     "primary_asset_tag": "Thematics",
     "asset_tags": [
-      "Thematics"
+      "Thematics",
+      "Equity",
+      "Fixed Income",
+      "Commodities"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": []
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035337",
@@ -1732,15 +1789,15 @@
     ],
     "companies_mentioned": [
       "Vertex Pharmaceuticals",
-      "Gilead Sciences Inc.",
-      "United Therapeutics Corp",
-      "Amgen Inc.",
-      "Regeneron Pharmaceuticals Inc.",
-      "Biogen Inc",
-      "BioNTech SE",
-      "Pfizer Inc",
+      "Gilead Sciences",
+      "United Therapeutics",
+      "Amgen",
+      "Regeneron Pharmaceuticals",
+      "Biogen",
+      "BioNTech",
+      "Pfizer",
       "Eli Lilly & Co.",
-      "Royalty Pharma Plc",
+      "Royalty Pharma",
       "Johnson & Johnson",
       "AbbVie",
       "Bristol Myers Squibb",
@@ -1762,64 +1819,31 @@
     "primary_asset_tag": "Equity",
     "asset_tags": [
       "Equity",
-      "Company Research",
-      "Portfolio Strategy"
+      "Company Research"
     ],
     "companies_mentioned": [
-      "S4",
-      "UMG",
-      "Vivendi",
-      "Jahez",
+      "Universal Music Group",
+      "Publicis",
+      "Scout24",
       "Allegro",
-      "Cirsa",
+      "Rightmove",
+      "WPP",
+      "Meituan",
+      "Betsson",
+      "Pearson",
+      "Ubisoft",
+      "HelloFresh",
+      "Jahez",
       "Delivery Hero",
       "Prosus",
       "Naspers",
-      "Publicis",
-      "Havas",
-      "Entain",
-      "BetMGM",
-      "FDJ",
-      "Evolution",
-      "Autostore",
-      "Hemnet",
-      "Ubisoft",
-      "WPP",
-      "HelloFresh",
-      "Rightmove",
-      "Rasan",
-      "Scout24",
-      "Pershing Square",
-      "Spotify",
-      "Believe",
-      "TuneCore",
-      "ElevenLabs",
-      "Suno",
-      "Udio",
-      "160over90",
-      "Microsoft",
-      "Wendy's",
-      "Pearson",
-      "Playtech",
-      "Bally's",
-      "Betfair",
-      "Betsson",
-      "Meituan",
-      "Alibaba",
-      "Keeta",
-      "99Food",
-      "Otodom",
-      "OLX",
-      "SeLoger",
-      "Cars.com"
+      "Vivendi"
     ],
     "industry_subindustry": [
       "TECHNOLOGY > Internet",
+      "TECHNOLOGY > Software",
       "CONSUMER CYCLICALS > Media",
-      "CONSUMER CYCLICALS > Entertainment & Leisure",
-      "CONSUMER CYCLICALS > Restaurants & Pubs",
-      "CONSUMER CYCLICALS > Business Services",
-      "CONSUMER CYCLICALS > Gaming"
+      "CONSUMER CYCLICALS > Entertainment & Leisure"
     ],
     "pdf_attachment": [],
     "source_file": "emailbody.txt"
@@ -1832,11 +1856,17 @@
     "primary_asset_tag": "Equity",
     "asset_tags": [
       "Equity",
-      "Company Research"
+      "Company Research",
+      "Portfolio Strategy"
     ],
-    "companies_mentioned": [],
-    "industry_subindustry": [],
-    "pdf_attachment": [],
+    "companies_mentioned": [
+      "Hermes International S.C.A.",
+      "LVMH Moet Hennessy Louis Vuitton SA"
+    ],
+    "industry_subindustry": [
+      "CONSUMER CYCLICALS > Branded Consumer Goods"
+    ],
+    "pdf_attachment": null,
     "source_file": "emailbody.txt"
   },
   {
@@ -1844,15 +1874,13 @@
     "bank": "Barclays",
     "date": "2026-04-15",
     "market_wrap": "NO",
-    "primary_asset_tag": "Macro",
+    "primary_asset_tag": "Thematics",
     "asset_tags": [
-      "Macro",
-      "Emerging Markets",
-      "Developed Markets"
+      "Thematics"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": [],
+    "pdf_attachment": null,
     "source_file": "emailbody.txt"
   },
   {
@@ -1863,12 +1891,12 @@
     "primary_asset_tag": "FX",
     "asset_tags": [
       "FX",
-      "USD",
-      "Other"
+      "Fixed Income",
+      "Emerging Markets"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": [],
+    "pdf_attachment": null,
     "source_file": "emailbody.txt"
   },
   {
@@ -1950,10 +1978,7 @@
     ],
     "companies_mentioned": [
       "Eli Lilly & Co.",
-      "Novo Nordisk",
-      "Walmart",
-      "CVS Health",
-      "Cigna"
+      "Novo Nordisk"
     ],
     "industry_subindustry": [
       "HEALTHCARE > Pharmaceuticals"
@@ -1989,45 +2014,32 @@
       "Macro",
       "Developed Markets",
       "Emerging Markets",
-      "Fixed Income",
-      "Credit Strategy",
-      "Rates Strategy",
       "Equity",
-      "Company Research",
       "Portfolio Strategy",
+      "Fixed Income",
+      "Rates Strategy",
+      "Credit Strategy",
       "Commodities",
       "Energy",
       "Metals",
       "FX",
       "USD",
       "EUR",
-      "JPY",
-      "GBP",
       "CHF"
     ],
     "companies_mentioned": [
-      "Goldman Sachs",
-      "Wells Fargo",
-      "Citigroup",
-      "JP Morgan",
-      "Bank of America",
       "Nvidia",
       "Samsung",
       "TSMC",
-      "Amazon",
       "Meta",
-      "Oracle",
-      "Microsoft",
-      "Alphabet"
+      "Amazon"
     ],
     "industry_subindustry": [
-      "FINANCIAL SERVICES > Banks",
       "TECHNOLOGY > Semiconductors",
-      "TECHNOLOGY > Hardware",
-      "TECHNOLOGY > Software",
       "TECHNOLOGY > Internet",
       "CONSUMER CYCLICALS > Retail",
-      "TELECOM SERVICES > Communication Services"
+      "FINANCIAL SERVICES > Banks",
+      "ENERGY > Oil"
     ],
     "pdf_attachment": [
       "CrossAssetWeekly_20260410_en.pdf"
@@ -2036,34 +2048,21 @@
   },
   {
     "folder_name": "035350",
-    "bank": "Union Bancaire Privée",
+    "bank": "UBP",
     "date": "2026-04-10",
     "market_wrap": "NO",
     "primary_asset_tag": "Equity",
     "asset_tags": [
       "Equity",
-      "Company Research",
-      "Thematic Investing",
-      "Commodities",
-      "Energy",
-      "Metals"
+      "Company Research"
     ],
     "companies_mentioned": [
       "Technip Energies",
-      "TSMC",
-      "NRG",
-      "Constellation Energy",
-      "Vistra",
-      "Doosan Enerbility"
+      "Taiwan Semiconductor Manufacturing Co"
     ],
     "industry_subindustry": [
-      "ENERGY > Oil Services",
-      "TECHNOLOGY > Semiconductors",
-      "UTILITIES > Power",
-      "INDUSTRIALS > Machinery",
-      "BASIC MATERIALS > Metals & Mining",
-      "ENERGY > Oil",
-      "BASIC MATERIALS > Chemicals"
+      "ENERGY > Energy",
+      "TECHNOLOGY > Semiconductors"
     ],
     "pdf_attachment": [
       "Daily Market Insights 10.04.2026.pdf"
@@ -2093,7 +2092,9 @@
     "primary_asset_tag": "Macro",
     "asset_tags": [
       "Macro",
-      "Emerging Markets"
+      "Emerging Markets",
+      "FX",
+      "Other"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
@@ -2145,11 +2146,12 @@
     "industry_subindustry": [
       "CONSUMER CYCLICALS > Gaming"
     ],
-    "pdf_attachment": []
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035356",
-    "bank": "UBP",
+    "bank": "Union Bancaire Privée",
     "date": "2026-04-09",
     "market_wrap": "NO",
     "primary_asset_tag": "FX",
@@ -2180,10 +2182,8 @@
       "Portfolio Strategy"
     ],
     "companies_mentioned": [],
-    "industry_subindustry": [
-      "ENERGY > Energy"
-    ],
-    "pdf_attachment": [],
+    "industry_subindustry": [],
+    "pdf_attachment": null,
     "source_file": "emailbody.txt"
   },
   {
@@ -2198,8 +2198,7 @@
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": [],
-    "source_file": "emailbody.txt"
+    "pdf_attachment": []
   },
   {
     "folder_name": "035359",
@@ -2215,7 +2214,10 @@
       "FX",
       "Other",
       "Equity",
-      "Portfolio Strategy"
+      "Portfolio Strategy",
+      "Commodities",
+      "Energy",
+      "Thematics"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
@@ -2230,16 +2232,14 @@
     "primary_asset_tag": "Equity",
     "asset_tags": [
       "Equity",
-      "Portfolio Strategy",
-      "Thematic Investing"
+      "Portfolio Strategy"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [
-      "BASIC MATERIALS > Metals & Mining",
-      "ENERGY > Oil",
       "Unknown"
     ],
-    "pdf_attachment": []
+    "pdf_attachment": null,
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035361",
@@ -2286,8 +2286,7 @@
     "industry_subindustry": [
       "HEALTHCARE > Pharmaceuticals"
     ],
-    "pdf_attachment": [],
-    "source_file": "emailbody.txt"
+    "pdf_attachment": []
   },
   {
     "folder_name": "035364",
@@ -2341,7 +2340,7 @@
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": [],
+    "pdf_attachment": null,
     "source_file": "emailbody.txt"
   },
   {
@@ -2357,6 +2356,21 @@
     "companies_mentioned": [],
     "industry_subindustry": [],
     "pdf_attachment": [],
+    "source_file": "emailbody.txt"
+  },
+  {
+    "folder_name": "035368",
+    "bank": "Goldman Sachs",
+    "date": "2026-04-10",
+    "market_wrap": "NO",
+    "primary_asset_tag": "Equity",
+    "asset_tags": [
+      "Equity",
+      "Portfolio Strategy"
+    ],
+    "companies_mentioned": [],
+    "industry_subindustry": [],
+    "pdf_attachment": null,
     "source_file": "emailbody.txt"
   },
   {
@@ -2414,12 +2428,15 @@
       "Equity",
       "Company Research",
       "Portfolio Strategy",
+      "Thematic Investing",
       "Commodities",
       "Energy",
+      "Macro",
       "Developed Markets"
     ],
     "companies_mentioned": [
       "Universal Music",
+      "Pershing Square Capital Management",
       "Safran",
       "Balfour Beatty",
       "Kier",
@@ -2428,13 +2445,13 @@
       "Diageo"
     ],
     "industry_subindustry": [
-      "ENTERTAINMENT & LEISURE > Media",
-      "INDUSTRIALS > Aerospace & Defense",
-      "INDUSTRIALS > Construction",
-      "FINANCIAL SERVICES > Banks",
-      "CONSUMER STAPLES > Beverages",
+      "Media > Entertainment & Leisure",
+      "Industrials > Aerospace & Defense",
       "BASIC MATERIALS > Chemicals",
-      "FINANCIAL SERVICES > Diversified Financials"
+      "Industrials > Construction",
+      "FINANCIAL SERVICES > Banks",
+      "FINANCIAL SERVICES > Diversified Financials",
+      "CONSUMER STAPLES > Beverages"
     ],
     "pdf_attachment": [],
     "source_file": "emailbody.txt"
@@ -2463,37 +2480,25 @@
       "Equity",
       "Company Research"
     ],
-    "companies_mentioned": [
-      "WuXi AppTec",
-      "WuXi XDC",
-      "BioDlink",
-      "WuXi Biologics",
-      "Genscript Biotech",
-      "Huahai Pharmaceutical",
-      "Sinopharm",
-      "Dong E E Jiao",
-      "China Traditional Chinese Medicine"
-    ],
+    "companies_mentioned": [],
     "industry_subindustry": [
       "HEALTHCARE > Biotechnology",
-      "HEALTHCARE > Pharmaceuticals",
-      "HEALTHCARE > Healthcare Services"
+      "HEALTHCARE > Pharmaceuticals"
     ],
-    "pdf_attachment": []
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035375",
-    "bank": "Union Bancaire Privée, UBP SA",
+    "bank": "Union Bancaire Privée",
     "date": "2026-04-13",
     "market_wrap": "NO",
     "primary_asset_tag": "FX",
     "asset_tags": [
       "FX",
       "USD",
-      "EUR",
-      "JPY",
       "GBP",
-      "CHF",
+      "JPY",
       "Other"
     ],
     "companies_mentioned": [],
@@ -2545,7 +2550,8 @@
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": []
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035379",
@@ -2640,7 +2646,7 @@
     "industry_subindustry": [
       "TECHNOLOGY > Internet"
     ],
-    "pdf_attachment": [],
+    "pdf_attachment": null,
     "source_file": "emailbody.txt"
   },
   {
@@ -2702,8 +2708,7 @@
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": [],
-    "source_file": "emailbody.txt"
+    "pdf_attachment": []
   },
   {
     "folder_name": "035389",
@@ -2714,16 +2719,16 @@
     "asset_tags": [
       "Equity",
       "Portfolio Strategy",
-      "Macro",
       "Emerging Markets"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [
-      "TECHNOLOGY > Unknown",
-      "ENERGY > Energy",
-      "BASIC MATERIALS > Unknown"
+      "TECHNOLOGY > Internet",
+      "ENERGY > Clean Energy",
+      "FINANCIAL SERVICES > Real Estate"
     ],
-    "pdf_attachment": []
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035390",
@@ -2750,8 +2755,7 @@
     "primary_asset_tag": "Equity",
     "asset_tags": [
       "Equity",
-      "Company Research",
-      "Portfolio Strategy"
+      "Company Research"
     ],
     "companies_mentioned": [
       "Starbucks",
@@ -2823,10 +2827,7 @@
       "Company Research"
     ],
     "companies_mentioned": [
-      "Kering",
-      "LVMH",
-      "Hermès",
-      "Richemont"
+      "Kering"
     ],
     "industry_subindustry": [
       "CONSUMER CYCLICALS > Branded Consumer Goods"
@@ -2849,8 +2850,7 @@
       "TECHNOLOGY > Software",
       "UTILITIES > Power"
     ],
-    "pdf_attachment": [],
-    "source_file": "emailbody.txt"
+    "pdf_attachment": []
   },
   {
     "folder_name": "035396",
@@ -2880,7 +2880,8 @@
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": []
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035398",
@@ -2921,7 +2922,9 @@
     "primary_asset_tag": "Macro",
     "asset_tags": [
       "Macro",
-      "Developed Markets"
+      "Developed Markets",
+      "Fixed Income",
+      "Rates Strategy"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
@@ -2981,19 +2984,12 @@
     "primary_asset_tag": "Equity",
     "asset_tags": [
       "Equity",
-      "Portfolio Strategy",
-      "Macro",
-      "Developed Markets",
-      "Emerging Markets"
+      "Portfolio Strategy"
     ],
     "companies_mentioned": [],
-    "industry_subindustry": [
-      "FINANCIAL SERVICES > Diversified Financials",
-      "INDUSTRIALS > Multi-Industry",
-      "CONSUMER CYCLICALS > Branded Consumer Goods",
-      "TECHNOLOGY > Internet"
-    ],
-    "pdf_attachment": []
+    "industry_subindustry": [],
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035405",
@@ -3070,26 +3066,22 @@
     "primary_asset_tag": "Equity",
     "asset_tags": [
       "Equity",
-      "Company Research",
-      "Thematic Investing"
+      "Company Research"
     ],
     "companies_mentioned": [
       "Amadeus",
-      "Rillet",
       "Sage",
       "SAP",
       "OVH Groupe",
       "IONOS",
-      "TCS",
-      "NetSuite",
-      "Dassault",
-      "Temenos"
+      "TCS"
     ],
     "industry_subindustry": [
       "TECHNOLOGY > Software",
       "TECHNOLOGY > IT Services"
     ],
-    "pdf_attachment": []
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035410",
@@ -3150,9 +3142,8 @@
       "FX",
       "USD",
       "EUR",
-      "GBP",
       "JPY",
-      "Other"
+      "GBP"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
@@ -3210,15 +3201,16 @@
     "folder_name": "035415",
     "bank": "Goldman Sachs",
     "date": "2026-04-12",
-    "market_wrap": "YES",
-    "primary_asset_tag": "Market Wrap",
+    "market_wrap": "NO",
+    "primary_asset_tag": "Macro",
     "asset_tags": [
-      "Market Wrap"
+      "Macro",
+      "Developed Markets",
+      "Emerging Markets"
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": [],
-    "source_file": "emailbody.txt"
+    "pdf_attachment": []
   },
   {
     "folder_name": "035416",
@@ -3326,7 +3318,8 @@
       "Tencent Music"
     ],
     "industry_subindustry": [
-      "TECHNOLOGY > Internet"
+      "CONSUMER CYCLICALS > Media",
+      "CONSUMER CYCLICALS > Entertainment & Leisure"
     ],
     "pdf_attachment": [],
     "source_file": "emailbody.txt"
@@ -3365,8 +3358,7 @@
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": [],
-    "source_file": "emailbody.txt"
+    "pdf_attachment": []
   },
   {
     "folder_name": "035424",
@@ -3428,11 +3420,25 @@
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": []
+    "pdf_attachment": [],
+    "source_file": "emailbody.txt"
   },
   {
     "folder_name": "035428",
     "bank": "UBS",
+    "date": "2026-04-13",
+    "market_wrap": "YES",
+    "primary_asset_tag": "Market Wrap",
+    "asset_tags": [
+      "Market Wrap"
+    ],
+    "companies_mentioned": [],
+    "industry_subindustry": [],
+    "pdf_attachment": []
+  },
+  {
+    "folder_name": "035429",
+    "bank": "Pictet",
     "date": "Unknown",
     "market_wrap": "YES",
     "primary_asset_tag": "Market Wrap",
@@ -3443,19 +3449,6 @@
     "industry_subindustry": [],
     "pdf_attachment": [],
     "source_file": "emailbody.txt"
-  },
-  {
-    "folder_name": "035429",
-    "bank": "Banque Pictet & Cie SA",
-    "date": "Unknown",
-    "market_wrap": "YES",
-    "primary_asset_tag": "Market Wrap",
-    "asset_tags": [
-      "Market Wrap"
-    ],
-    "companies_mentioned": [],
-    "industry_subindustry": [],
-    "pdf_attachment": []
   },
   {
     "folder_name": "035430",
@@ -3488,6 +3481,36 @@
     "folder_name": "035432",
     "bank": "Julius Baer",
     "date": "2026-04-13",
+    "market_wrap": "NO",
+    "primary_asset_tag": "Equity",
+    "asset_tags": [
+      "Equity",
+      "Company Research",
+      "Portfolio Strategy",
+      "Fixed Income",
+      "Credit Strategy",
+      "Macro",
+      "Developed Markets"
+    ],
+    "companies_mentioned": [
+      "Zurich Insurance",
+      "Microsoft",
+      "Tesla"
+    ],
+    "industry_subindustry": [
+      "FINANCIAL SERVICES > Insurance",
+      "TECHNOLOGY > Software",
+      "CONSUMER CYCLICALS > Automobiles"
+    ],
+    "pdf_attachment": [
+      "13.04.2026 WAC.pdf"
+    ],
+    "source_file": "emailbody.txt"
+  },
+  {
+    "folder_name": "035433",
+    "bank": "Goldman Sachs",
+    "date": "2026-04-13",
     "market_wrap": "YES",
     "primary_asset_tag": "Market Wrap",
     "asset_tags": [
@@ -3495,9 +3518,7 @@
     ],
     "companies_mentioned": [],
     "industry_subindustry": [],
-    "pdf_attachment": [
-      "13.04.2026 WAC.pdf"
-    ],
+    "pdf_attachment": [],
     "source_file": "emailbody.txt"
   },
   {
@@ -3535,7 +3556,8 @@
       "Energy",
       "Metals",
       "FX",
-      "USD"
+      "USD",
+      "Thematics"
     ],
     "companies_mentioned": [
       "HOLCIM",
@@ -3554,8 +3576,6 @@
       "Hexagon",
       "Mensch und Maschine",
       "PTC",
-      "Nemetschek",
-      "Autodesk",
       "AIB Group Plc",
       "Bank of Ireland Group Plc",
       "Sainsbury's",
@@ -3575,6 +3595,7 @@
       "Randstad",
       "DiscoverIE",
       "Travis Perkins",
+      "Airtel Africa",
       "Nokia",
       "Huber + Suhner AG",
       "Telefonica",
@@ -3584,13 +3605,15 @@
       "INWIT",
       "Proximus",
       "KPN",
-      "Novartis",
-      "AstraZeneca",
+      "NOVN",
+      "AZN",
       "Roche",
       "SKF",
+      "Vestas",
       "Siemens Energy",
       "Alfa Laval",
       "KION",
+      "Safran",
       "Unipol",
       "NN",
       "Mapfre",
@@ -3601,36 +3624,40 @@
       "PZU",
       "Tryg",
       "Haypp Group",
-      "RIO",
+      "Rio Tinto",
       "BHP",
       "Hydro",
-      "GLEN",
+      "Glencore",
       "Bankinter",
       "Sabadell",
       "Unicaja",
       "Amazon Web Services",
       "TSMC",
-      "ASML",
-      "Nucor"
+      "ASML"
     ],
     "industry_subindustry": [
-      "INDUSTRIALS > Construction",
+      "BASIC MATERIALS > Construction",
       "TECHNOLOGY > Semiconductors",
       "FINANCIAL SERVICES > Banks",
+      "INDUSTRIALS > Packaging",
       "INDUSTRIALS > Multi-Industry",
       "CONSUMER STAPLES > Consumer Products",
       "INDUSTRIALS > Aerospace & Defense",
       "CONSUMER CYCLICALS > Business Services",
       "BASIC MATERIALS > Steel",
       "TECHNOLOGY > Software",
-      "FINANCIAL SERVICES > Real Estate",
       "CONSUMER STAPLES > Retail",
       "HEALTHCARE > Medical Technology",
+      "FINANCIAL SERVICES > Real Estate",
       "ENERGY > Clean Energy",
       "HEALTHCARE > Biotechnology",
       "HEALTHCARE > Pharmaceuticals",
+      "TRANSPORTATION > Shipping",
+      "ENERGY > Oil Services",
+      "CONSUMER CYCLICALS > Housing",
       "TELECOM SERVICES > Telecom Services",
-      "INDUSTRIALS > Capital Goods",
+      "INDUSTRIALS > Machinery",
+      "INDUSTRIALS > Electrical Equipment",
       "FINANCIAL SERVICES > Insurance",
       "CONSUMER STAPLES > Tobacco",
       "BASIC MATERIALS > Metals & Mining",

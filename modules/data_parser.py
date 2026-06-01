@@ -19,7 +19,6 @@ except ImportError:  # pragma: no cover - fallback for newer PyMuPDF packaging
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_INPUT_DIR = BASE_DIR / "Data"
 DEFAULT_OUTPUT_DIR = BASE_DIR / "parsed_output"
-FOLDER_NAME_PATTERN = re.compile(r"^\d+$")
 
 
 def read_text_with_fallback(file_path: Path) -> str:
@@ -68,20 +67,9 @@ def extract_html_payload(html_path: Path) -> dict[str, Any]:
 			}
 		)
 
-	headline = ""
-	for line in text_lines:
-		if len(line) < 4:
-			continue
-		lowered = line.lower()
-		if lowered.startswith(("dear client", "please find attached", "summary", "union bancaire privée")):
-			continue
-		headline = line
-		break
-
 	text = normalize_whitespace("\n".join(text_lines))
 	return {
 		"path": str(html_path),
-		"headline": headline,
 		"text": text,
 		"line_count": len(text_lines),
 		"character_count": len(text),
@@ -247,9 +235,6 @@ def parse_folder(folder: Path, output_dir: Path) -> FolderResult:
 	if not folder.exists() or not folder.is_dir():
 		raise SystemExit(f"Folder does not exist: {folder}")
 
-	if not FOLDER_NAME_PATTERN.match(folder.name):
-		raise SystemExit(f"Folder must be a numbered data folder: {folder}")
-
 	output_dir.mkdir(parents=True, exist_ok=True)
 	return process_folder(folder, output_dir)
 
@@ -261,39 +246,6 @@ def parse_all(input_dir: Path, output_dir: Path) -> list[FolderResult]:
 	output_dir.mkdir(parents=True, exist_ok=True)
 	results: list[FolderResult] = []
 	for folder in sorted(input_dir.iterdir()):
-		if folder.is_dir() and FOLDER_NAME_PATTERN.match(folder.name):
-			results.append(process_folder(folder, output_dir))
+		results.append(process_folder(folder, output_dir))
 
 	return results
-
-
-def build_parser() -> argparse.ArgumentParser:
-	parser = argparse.ArgumentParser(
-		description="Parse all numbered research folders in the data directory into cleaned outputs."
-	)
-	parser.add_argument(
-		"--input-dir",
-		type=Path,
-		default=DEFAULT_INPUT_DIR,
-		help="Directory containing the numbered data folders to parse.",
-	)
-	parser.add_argument(
-		"--output-dir",
-		type=Path,
-		default=DEFAULT_OUTPUT_DIR,
-		help="Where the cleaned text outputs should be written.",
-	)
-	return parser
-
-
-def main() -> int:
-	parser = build_parser()
-	args = parser.parse_args()
-
-	results = parse_all(args.input_dir, args.output_dir)
-	print(f"Processed {len(results)} folders into {args.output_dir}")
-	return 0
-
-
-if __name__ == "__main__":
-	raise SystemExit(main())
