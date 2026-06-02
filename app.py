@@ -25,7 +25,7 @@ import logging
 from threading import Lock, Thread
 import config
 from modules import classify, data_parser
-from modules.db import safe_connect_to_mongo
+# from modules.db import safe_connect_to_mongo # Uncomment if you want to use MongoDB for storing results
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -48,11 +48,12 @@ app.config.update(config.default)
 app.config["TEMPLATES_AUTO_RELOAD"] = True
 app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=7)
 
-try:
-	mongo_client, mongo_db = safe_connect_to_mongo(app.config.get("DEFAULT_MONGO_URI"), app.config.get("DEFAULT_MONGO_DB_NAME"))
-except Exception as exc:
-	mongo_client, mongo_db = None, None
-	logger.warning(f"MongoDB unavailable; dashboard will run without the database: {exc}")
+# Uncomment if you want to use MongoDB for storing results
+# try:
+# 	mongo_client, mongo_db = safe_connect_to_mongo(app.config.get("DEFAULT_MONGO_URI"), app.config.get("DEFAULT_MONGO_DB_NAME"))
+# except Exception as exc:
+# 	mongo_client, mongo_db = None, None
+# 	logger.warning(f"MongoDB unavailable; dashboard will run without the database: {exc}")
 
 logger.remove()
 logger.add(sys.stdout, level="INFO", format="{time:YYYY-MM-DD HH:mm:ss} {level} {message}")
