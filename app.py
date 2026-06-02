@@ -24,7 +24,7 @@ import sys
 import logging
 from threading import Lock, Thread
 import config
-from modules import classify, data_parser
+from modules import classify, data_parser, news
 # from modules.db import safe_connect_to_mongo # Uncomment if you want to use MongoDB for storing results
 
 
@@ -71,6 +71,25 @@ if not any(isinstance(handler, logging.StreamHandler) for handler in root_logger
 
 logging.getLogger("modules.classify").setLevel(logging.INFO)
 logging.getLogger("modules.data_parser").setLevel(logging.INFO)
+
+# Start a background news fetcher that updates a local JSON file every 10 minutes
+def _news_worker_loop():
+	api_key = app.config.get("NEWS_API_KEY")
+	out_path = BASE_DIR / "news_headlines.json"
+	try:
+		news.fetch_and_save_headlines(api_key, out_path)
+	except Exception:
+		logger.exception("Initial news fetch failed")
+
+	import time
+	while True:
+		try:
+			news.fetch_and_save_headlines(api_key, out_path)
+		except Exception:
+			logger.exception("Scheduled news fetch failed")
+		time.sleep(600)
+
+Thread(target=_news_worker_loop, daemon=True).start()
 
 # log requests with nice formatting
 @app.after_request
@@ -140,6 +159,20 @@ def index():
 @app.route("/response.json")
 def response_json():
 	return send_from_directory(BASE_DIR, "response.json")
+
+
+@app.route('/api/news/headlines')
+def news_headlines():
+	path = BASE_DIR / 'news_headlines.json'
+	if not path.exists():
+		return jsonify({"updated_at": None, "headlines": []})
+	try:
+		import json as _json
+		content = _json.loads(path.read_text(encoding='utf-8'))
+		return jsonify(content)
+	except Exception:
+		logger.exception('Failed to read news_headlines.json')
+		return jsonify({"updated_at": None, "headlines": []}), 500
 
 
 @app.get("/api/pipeline/status")

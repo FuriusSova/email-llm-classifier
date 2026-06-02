@@ -30,6 +30,8 @@ $(document).ready(function () {
         clearFiltersBtn: $("#clearFiltersBtn"),
         pipelineRunBtn: $("#pipelineRunBtn"),
         pipelineBanner: $("#pipelineBanner"),
+        newsTickerTrack: $("#newsTickerTrack"),
+        tickerUpdated: $("#tickerUpdated"),
         viewerTitle: $("#viewerTitle"),
         viewerMeta: $("#viewerMeta"),
         viewerBadges: $("#viewerBadges"),
@@ -184,6 +186,47 @@ $(document).ready(function () {
             }
         } catch (error) {
             // Ignore status refresh failures so the dashboard still loads.
+        }
+    }
+
+    // News ticker functions
+    async function loadNewsTicker() {
+        try {
+            const res = await fetch('/api/news/headlines', { cache: 'no-store' });
+            if (!res.ok) return;
+            const payload = await res.json();
+            const items = Array.isArray(payload.headlines) ? payload.headlines : [];
+            if (!items.length) {
+                $els.newsTickerTrack.html('<span class="muted">No headlines available</span>');
+                $els.tickerUpdated.text('Last updated: —');
+                return;
+            }
+
+            // Build clickable items
+            const parts = items.map((h) => `<a href="${encodeURI(h.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(h.title || h.source || 'Untitled')}</a>`);
+            const content = parts.join('');
+            // Duplicate content for smooth looping
+            $els.newsTickerTrack.html(content + content);
+
+            // adjust animation duration based on content width
+            requestAnimationFrame(() => {
+                try {
+                    const el = $els.newsTickerTrack.get(0);
+                    const parent = el.parentElement;
+                    const contentWidth = el.scrollWidth / 2 || 600;
+                    const viewWidth = parent.clientWidth || 600;
+                    const speed = 100; // pixels per second
+                    const duration = Math.max(12, (contentWidth + viewWidth) / speed);
+                    el.style.animationDuration = `${duration}s`;
+                } catch (e) {
+                    // ignore
+                }
+            });
+
+            const updated = payload.updated_at ? new Date(payload.updated_at) : null;
+            $els.tickerUpdated.text(updated ? `Last updated: ${updated.toLocaleString()}` : 'Last updated: —');
+        } catch (err) {
+            // ignore
         }
     }
 
@@ -534,6 +577,9 @@ $(document).ready(function () {
         try {
             await syncPipelineStatus();
             await loadRecords();
+            // initialize news ticker and refresh periodically
+            await loadNewsTicker();
+            setInterval(loadNewsTicker, 60 * 1000);
         } catch (error) {
             $els.datasetStatus.text('Failed to load dashboard data');
             $els.emailList.html(`<div class="error-state">${escapeHtml(error.message)}</div>`);

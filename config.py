@@ -38,6 +38,7 @@ default = {
     "FLASK_DEBUG": os.environ.get("FLASK_DEBUG", False),
     "DEFAULT_MONGO_URI": os.environ.get("DEFAULT_MONGO_URI", "mongodb://admin:password@localhost:27017/?authSource=admin"),
     "DEFAULT_MONGO_DB_NAME": os.environ.get("DEFAULT_MONGO_DB_NAME", "compj-mongodb"),
+    "NEWS_API_KEY": os.environ.get("NEWS_API_KEY", ""),
     "DEFAULT_SYSTEM_PROMPT": """
 You are an email analysis and classification assistant for investment-bank and market-research emails.
 
